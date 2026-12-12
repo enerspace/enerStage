@@ -74,29 +74,30 @@ dependencies of its own.
 - Present on the server: `mariadb-dump`, `mysql`, `rsync`, `zstd`, `php`
   (the tool checks for these on startup and tells you if anything is missing)
 
-## Installation
+## Getting started
 
-Via SSH, in a directory of your choice (e.g. your home directory):
+enerStage is **preinstalled** on your enerSpace hosting, so there is nothing to
+download or set up. Log in via SSH and run:
 
 ```bash
-curl -4 -L -o create-staging \
-  "https://github.com/enerspace/enerStage/releases/latest/download/create-staging-linux-amd64"
-chmod +x create-staging
-./create-staging --version
+create-staging --version
 ```
 
-The `-4` matters: the GitHub download is reachable over IPv4 only.
-A specific version can be pinned via
-`releases/download/create-staging-v<VERSION>/create-staging-linux-amd64`.
+The first call fetches the program once and therefore takes a little longer.
+
+If you downloaded enerStage by hand earlier, you no longer need that file.
+Delete it with `rm create-staging` in the directory you saved it to, and change
+`./create-staging` to `create-staging` in any scheduled task. Your staging
+environments are not affected.
 
 ## Usage
 
 ```bash
-./create-staging --help
-./create-staging --protect httpdocs/ shop_staging staging_user 'DB_PASSWORD'
-./create-staging --protect --staging-dir=agentur httpdocs/ shop_stg2 stg2_user 'DB_PASSWORD'
-./create-staging --migrate httpdocs/
-./create-staging --remove
+create-staging --help
+create-staging --protect httpdocs/ shop_staging staging_user 'DB_PASSWORD'
+create-staging --protect --staging-dir=agentur httpdocs/ shop_stg2 stg2_user 'DB_PASSWORD'
+create-staging --migrate httpdocs/
+create-staging --remove
 ```
 
 `--help` lists every option: password protection, GDPR anonymization,
@@ -104,7 +105,7 @@ maintenance mode, generating a fresh staging password with
 `--reset-password`, and more.
 
 Upgrading from a staging created before 1.9.0? It keeps working where it is.
-`./create-staging --migrate httpdocs/` moves it into the current layout and
+`create-staging --migrate httpdocs/` moves it into the current layout and
 tells you the new address; nothing else changes.
 
 ## Options
@@ -128,11 +129,11 @@ tells you the new address; nothing else changes.
 | `--db-host` / `--db-port` | Staging database connection (default `127.0.0.1:3306`) |
 | `--ui=auto\|rich\|plain` | Output style (TUI vs. plain logs) |
 
-Run `./create-staging --help` for the full, always-current list.
+Run `create-staging --help` for the full, always-current list.
 
 ## Updates
 
-Install once and you are done: on every real run the tool checks for a newer
+On every real run the tool checks for a newer
 version and updates itself before doing any work. See the
 [release history](https://github.com/enerspace/enerStage/releases)
 for what changed in each version.
